@@ -62,9 +62,6 @@ export const Chart = ({
 
   return (
     <svg width={width} height={height}>
-      {/* BACKGROUND */}
-      <rect width={width} height={height} fill="#020617" />
-
       <g transform={`translate(${margin.left},${margin.top})`}>
         {/* X AXIS */}
         <AxisBottom

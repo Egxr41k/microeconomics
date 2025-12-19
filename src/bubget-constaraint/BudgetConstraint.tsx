@@ -72,7 +72,7 @@ function BudgetConstraint() {
         <label>Budget constraint:</label>
         <div className="m-3 flex overflow-hidden rounded-md border border-solid border-gray-300">
           <input
-            className="w-full px-4 py-2 outline-none"
+            className="w-full px-4 py-2 outline-none bg-transparent"
             type="number"
             value={model.m}
             onChange={(e) =>
