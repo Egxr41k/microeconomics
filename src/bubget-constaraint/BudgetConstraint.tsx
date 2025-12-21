@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { IPoint } from "../types/IPoint";
+import { validatePoints2 } from "../utils/validatePoints";
 import { Chart } from "./Chart";
 import { IModel } from "./IModel";
 
@@ -26,15 +27,7 @@ function BudgetConstraint() {
       });
     }
 
-    const newPoints = data.filter((point) => {
-      const isIntegerX = point.x % 1 === 0;
-      const isIntegerY = point.y % 1 === 0;
-
-      const isOnAxis = point.x === 0 || point.y === 0;
-      const isNonNegative = point.x >= 0 && point.y >= 0;
-
-      return (isNonNegative && isIntegerX && isIntegerY) || isOnAxis;
-    });
+    const newPoints = validatePoints2(data);
 
     setMsg(
       isProsperityImproved(

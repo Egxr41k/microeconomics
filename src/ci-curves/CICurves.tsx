@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { IPoint } from "../types/IPoint";
-import { SingleChartVisX } from "./TangentChart";
+import { validatePoints } from "../utils/validatePoints";
+import { TangentChart } from "./TangentChart";
 
 interface IModel {
   k: number;
 }
 
 function CICurves() {
-  const [model, setModel] = useState<IModel>({ k: 0 });
+  const [model, setModel] = useState<IModel>({ k: 1 });
 
   const [points, setPoints] = useState<IPoint[]>([]);
 
@@ -20,12 +21,12 @@ function CICurves() {
       });
     }
 
-    setPoints(data);
+    setPoints(validatePoints(data));
   }, [model]);
 
   return (
     <main className="text-center min-h-screen text-white bg-gray-950 px-10">
-      <SingleChartVisX points={points} />
+      <TangentChart points={points} />
 
       <div
         style={{
